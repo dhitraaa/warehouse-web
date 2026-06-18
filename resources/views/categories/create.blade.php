@@ -1,0 +1,63 @@
+@extends('layouts.app')
+
+@section('title', 'Tambah Kategori')
+
+@section('content')
+<!-- Page Header -->
+<x-page-header title="Tambah Kategori Baru" :breadcrumbs="[
+    'Kategori' => route('admin.categories.index'),
+    'Tambah' => null,
+]" />
+
+<div class="max-w-2xl bg-slate-900/60 backdrop-blur-md border border-slate-800 rounded-3xl p-8 shadow-xl relative overflow-hidden">
+    <!-- Top accent color strip -->
+    <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-blue-500 to-indigo-600"></div>
+
+    <form action="{{ route('admin.categories.store') }}" method="POST" class="space-y-6">
+        @csrf
+
+        <div>
+            <label for="name" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 pl-1">Nama Kategori</label>
+            <input type="text" name="name" id="name" value="{{ old('name') }}" required autofocus
+                   class="w-full bg-slate-950/70 border border-slate-800 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-blue-500 transition-all duration-200"
+                   placeholder="Masukkan nama kategori (contoh: Elektronik)">
+        </div>
+
+        <div>
+            <label for="description" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 pl-1">Deskripsi</label>
+            <textarea name="description" id="description" rows="4"
+                      class="w-full bg-slate-950/70 border border-slate-800 rounded-xl py-3 px-4 text-white text-sm focus:outline-none focus:border-blue-500 transition-all duration-200 resize-none"
+                      placeholder="Tulis penjelasan singkat tentang kategori ini...">{{ old('description') }}</textarea>
+        </div>
+
+        <div>
+            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 pl-1">Status Kategori</label>
+            <div class="flex items-center gap-6 mt-3">
+                <label class="inline-flex items-center cursor-pointer select-none">
+                    <input type="radio" name="is_active" value="1" checked class="sr-only peer">
+                    <span class="px-4 py-2 text-xs font-bold border border-slate-800 rounded-xl peer-checked:bg-emerald-500/10 peer-checked:text-emerald-400 peer-checked:border-emerald-500/30 text-slate-400 transition-all">
+                        <i class="fas fa-check mr-1.5 text-[10px]"></i>Aktif
+                    </span>
+                </label>
+                <label class="inline-flex items-center cursor-pointer select-none">
+                    <input type="radio" name="is_active" value="0" class="sr-only peer">
+                    <span class="px-4 py-2 text-xs font-bold border border-slate-800 rounded-xl peer-checked:bg-slate-500/10 peer-checked:text-slate-300 peer-checked:border-slate-500/30 text-slate-400 transition-all">
+                        <i class="fas fa-ban mr-1.5 text-[10px]"></i>Nonaktif
+                    </span>
+                </label>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
+            <a href="{{ route('admin.categories.index') }}"
+               class="px-5 py-3 border border-slate-800 hover:bg-slate-800/50 text-slate-400 hover:text-white rounded-xl text-sm font-semibold transition-colors duration-200 cursor-pointer">
+                Batal
+            </a>
+            <button type="submit"
+                    class="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-bold py-3 px-6 rounded-xl shadow-lg shadow-blue-500/10 transition-all duration-300 transform active:scale-[0.98] cursor-pointer">
+                Simpan Kategori
+            </button>
+        </div>
+    </form>
+</div>
+@endsection
